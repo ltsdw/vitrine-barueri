@@ -1,0 +1,28 @@
+<a class="grupo" [routerLink]="grupo().rota">
+    <div class="grupo__imagem">
+        <app-foto [src]="capa()" [alt]="''" proporcao="paisagem" [reserva]="grupo().capa" />
+        @if (vazio()) {
+            <span class="grupo__aviso">Em breve</span>
+        }
+    </div>
+
+    <div class="grupo__corpo">
+        <p class="grupo__categoria">{{ grupo().titulo }}</p>
+
+        <h3 class="grupo__nome">
+            {{ grupo().nome }}
+            <app-icone nome="seta" [tamanho]="24" />
+        </h3>
+
+        <p class="grupo__descricao">{{ grupo().descricao }}</p>
+
+        <div class="grupo__rodape">
+            <ul class="grupo__exemplos" aria-label="Exemplos de trabalhos">
+                @for (exemplo of exemplos(); track exemplo) {
+                    <li class="chip">{{ exemplo }}</li>
+                }
+            </ul>
+            <span class="grupo__contagem">{{ contagem() }}</span>
+        </div>
+    </div>
+</a>

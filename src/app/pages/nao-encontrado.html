@@ -1,0 +1,23 @@
+<section class="erro">
+    <div class="container erro__interno">
+        <p class="erro__codigo" aria-hidden="true">404</p>
+        <p class="olho">Endereço não encontrado</p>
+        <h1>Esta página se perdeu no emaranhado</h1>
+        <p class="erro__texto">
+            O endereço que você tentou abrir não existe ou foi movido. A vitrine segue reunindo
+            artesãos e confeiteiros de Barueri. Talvez o que você procura esteja em uma das listas.
+        </p>
+
+        <div class="erro__acoes">
+            <a class="botao botao--grupo" routerLink="/">
+                Ir para o início
+                <app-icone nome="seta" [tamanho]="18" />
+            </a>
+            @for (grupo of grupos; track grupo.id) {
+                <a class="botao botao--linha" [routerLink]="grupo.rota">
+                    Ver {{ grupo.nomeCurto.toLowerCase() }}
+                </a>
+            }
+        </div>
+    </div>
+</section>

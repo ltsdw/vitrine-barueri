@@ -1,0 +1,194 @@
+<section class="hero">
+    <div class="container hero__grade">
+        <div class="hero__texto">
+            <p class="olho">Projeto de extensão universitária · Barueri, SP</p>
+
+            <h1>
+                Vitrine Digital de
+                <em>Produções Artesanais e Criativas</em>
+                de Barueri
+            </h1>
+
+            <p class="hero__chamada">
+                Bordado, costura, bolos e doces feitos por gente da cidade. Conheça as peças, os
+                processos e fale direto com quem cria. Sem loja, sem carrinho, sem intermediário.
+            </p>
+
+            <div class="hero__acoes">
+                <a
+                    class="botao botao--grupo"
+                    routerLink="/parceiros/artesaos"
+                    data-grupo="artesaos"
+                >
+                    Explorar artesãos
+                    <app-icone nome="seta" [tamanho]="18" />
+                </a>
+                <a class="botao botao--linha" routerLink="/parceiros/confeiteiros">
+                    <span class="ponto ponto--confeiteiros" aria-hidden="true"></span>
+                    Ver confeiteiros
+                </a>
+            </div>
+
+            <ul class="hero__marcas">
+                <li><app-icone nome="pin" [tamanho]="16" /> Barueri - SP</li>
+                <li><app-icone nome="agulha" [tamanho]="16" /> Feito à mão</li>
+                <li><app-icone nome="whatsapp" [tamanho]="16" /> Contato direto</li>
+            </ul>
+        </div>
+
+        <div class="hero__arte">
+            <figure class="quadro quadro--principal" aria-hidden="true">
+                <app-foto [src]="colagem().principal" alt="" proporcao="retrato" carregar="eager" />
+            </figure>
+
+            <figure class="quadro quadro--secundario" aria-hidden="true">
+                <app-foto [src]="colagem().secundaria" alt="" proporcao="quadrada" />
+            </figure>
+
+            <div class="selo" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                    <defs>
+                        <path
+                            id="caminho-selo"
+                            d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"
+                        />
+                    </defs>
+                    <circle
+                        cx="60"
+                        cy="60"
+                        r="57"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1"
+                        stroke-dasharray="2 5"
+                        opacity="0.5"
+                    />
+                    <text class="selo__texto">
+                        <textPath href="#caminho-selo">FEITO À MÃO EM BARUERI · SP ·</textPath>
+                    </text>
+                    <text x="60" y="58" text-anchor="middle" class="selo__sigla">VB</text>
+                    <text x="60" y="76" text-anchor="middle" class="selo__ano">desde 2026</text>
+                </svg>
+            </div>
+
+            <p class="hero__credito">{{ colagem().credito }}</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <p class="hero__faixa">
+            <span>Produções artesanais e criativas</span>
+            <span aria-hidden="true">·</span>
+            <span>Barueri, São Paulo</span>
+            <span aria-hidden="true">·</span>
+            <span>Contato direto com quem faz</span>
+        </p>
+    </div>
+</section>
+
+<section class="secao" aria-labelledby="titulo-grupos">
+    <div class="container">
+        <div class="titulo-secao">
+            <div class="titulo-secao__texto">
+                <p class="olho">Explore por categoria</p>
+                <h2 id="titulo-grupos">Duas formas de criar</h2>
+                <p>
+                    A vitrine reúne ofícios diferentes e um ponto em comum: o conhecimento de quem
+                    transforma matéria-prima em peça única. Escolha por onde começar.
+                </p>
+            </div>
+        </div>
+
+        <div class="grade-grupos">
+            @for (grupo of grupos; track grupo.id) {
+                <app-cartao-grupo
+                    [grupo]="grupo"
+                    [quantidade]="quantidade(grupo.id)"
+                    [capa]="capa(grupo.id)"
+                />
+            }
+        </div>
+    </div>
+</section>
+
+<section class="secao secao--apertada" aria-labelledby="titulo-parceiros">
+    <div class="container">
+        <div class="titulo-secao">
+            <div class="titulo-secao__texto">
+                <p class="olho">Quem está na vitrine</p>
+                <h2 id="titulo-parceiros">Parceiros publicados</h2>
+                <p>Cada perfil mostra o trabalho, as técnicas, os preços e como encomendar.</p>
+            </div>
+            @if (total() > 0) {
+                <a class="link-seta" routerLink="/parceiros/artesaos">
+                    Ver todos os parceiros
+                    <app-icone nome="seta" [tamanho]="18" />
+                </a>
+            }
+        </div>
+
+        @if (todos().length > 0) {
+            <div class="grade-parceiros">
+                @for (parceiro of todos(); track parceiro.slug) {
+                    <app-cartao-parceiro [parceiro]="parceiro" />
+                }
+            </div>
+        } @else {
+            <p class="vazio">
+                Os primeiros perfis estão sendo preparados. Enquanto isso, conheça os grupos e o que
+                cada um produz.
+            </p>
+        }
+    </div>
+</section>
+
+<section class="secao faixa-tecida" aria-labelledby="titulo-projeto">
+    <div class="container sobre">
+        <div class="sobre__texto">
+            <p class="olho">Sobre a vitrine</p>
+            <h2 id="titulo-projeto">Uma vitrine feita com a comunidade</h2>
+            <p>
+                Muitos produtores independentes de Barueri divulgam o próprio trabalho apenas pelo
+                WhatsApp e pela indicação de conhecidos. A vitrine nasce para ampliar esse alcance
+                sem cobrar nada por isso: um catálogo simples, cuidado e feito junto com cada
+                participante.
+            </p>
+            <p>
+                Aqui não há vendas, pagamentos nem estoque. As informações e os preços são
+                fornecidos pelos próprios parceiros, e a conversa acontece direto entre você e quem
+                produz.
+            </p>
+        </div>
+
+        <div class="sobre__como">
+            <h3>Como funciona</h3>
+            <ol>
+                <li>
+                    <span class="sobre__numero">01</span>
+                    <div>
+                        <strong>Escolha uma categoria</strong>
+                        <p>Artesanato e trabalhos manuais ou confeitaria artesanal.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="sobre__numero">02</span>
+                    <div>
+                        <strong>Conheça o trabalho</strong>
+                        <p>Veja as peças, as técnicas, a faixa de preço e o prazo de produção.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="sobre__numero">03</span>
+                    <div>
+                        <strong>Fale com quem faz</strong>
+                        <p>Use o contato do perfil para tirar dúvidas e combinar a encomenda.</p>
+                    </div>
+                </li>
+            </ol>
+            <a class="botao botao--claro" routerLink="/parceiros/artesaos">
+                Começar pelos artesãos
+                <app-icone nome="seta" [tamanho]="18" />
+            </a>
+        </div>
+    </div>
+</section>

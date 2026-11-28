@@ -1,0 +1,15 @@
+:host {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* `main` recebe foco por script ao navegar; não é um controle, então o
+   contorno padrão não é necessário (o conteúdo interno tem foco visível). */
+main:focus {
+    outline: none;
+}

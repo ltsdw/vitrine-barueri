@@ -1,0 +1,114 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+.grupo {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--linha);
+    border-radius: calc(var(--raio) + 4px);
+    background: var(--surface);
+    box-shadow: var(--sombra-suave);
+    text-decoration: none;
+    transition:
+        transform var(--transicao),
+        border-color var(--transicao),
+        box-shadow var(--transicao);
+}
+
+.grupo:hover {
+    transform: translateY(-4px);
+    border-color: var(--grupo-borda);
+    box-shadow: var(--sombra-forte);
+}
+
+.grupo:hover app-foto {
+    transform: scale(1.04);
+}
+
+.grupo__imagem {
+    position: relative;
+    overflow: hidden;
+}
+
+.grupo__imagem app-foto {
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.grupo__aviso {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--grupo-tinta);
+    font-size: var(--txt-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 2px 10px rgba(36, 27, 20, 0.12);
+}
+
+.grupo__corpo {
+    display: grid;
+    gap: 0.65rem;
+    padding: clamp(1.25rem, 2.5vw, 1.9rem);
+}
+
+.grupo__categoria {
+    color: var(--grupo-tinta);
+    font-size: var(--txt-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.grupo__nome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+}
+
+.grupo__nome app-icone {
+    color: var(--grupo-tinta);
+    transition: transform var(--transicao);
+}
+
+.grupo:hover .grupo__nome app-icone {
+    transform: translateX(4px);
+}
+
+.grupo__descricao {
+    color: var(--ink-2);
+    font-size: var(--txt-s);
+    line-height: 1.65;
+}
+
+.grupo__rodape {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-top: 0.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--linha);
+}
+
+.grupo__exemplos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.grupo__contagem {
+    color: var(--ink-3);
+    font-size: var(--txt-xs);
+    font-weight: 500;
+}

@@ -1,0 +1,278 @@
+@if (visao(); as visao) {
+    <article [attr.data-grupo]="visao.parceiro.grupo">
+        <div class="container">
+            <nav class="trilha" aria-label="Trilha de navegação">
+                <ol>
+                    <li><a routerLink="/">Início</a></li>
+                    <li aria-hidden="true">/</li>
+                    <li>
+                        <a [routerLink]="visao.grupo.rota">{{ visao.grupo.nomeCurto }}</a>
+                    </li>
+                    <li aria-hidden="true">/</li>
+                    <li>
+                        <span aria-current="page">{{ visao.parceiro.nome }}</span>
+                    </li>
+                </ol>
+            </nav>
+
+            <header class="perfil">
+                <div class="perfil__texto">
+                    <p class="olho olho--grupo">
+                        {{ visao.parceiro.oficio }} · {{ visao.parceiro.cidade }}
+                    </p>
+
+                    <h1>{{ visao.parceiro.nome }}</h1>
+
+                    <p class="perfil__resumo">{{ visao.parceiro.resumo }}</p>
+
+                    <ul class="fichas">
+                        @if (visao.parceiro.desde) {
+                            <li>
+                                <app-icone nome="agulha" [tamanho]="17" />
+                                Desde {{ visao.parceiro.desde }}
+                                @if (visao.anos) {
+                                    <span class="fichas__apoio">
+                                        · {{ visao.anos }} anos de ofício
+                                    </span>
+                                }
+                            </li>
+                        }
+                        @if (visao.parceiro.faixaDePreco) {
+                            <li>
+                                <app-icone nome="etiqueta" [tamanho]="17" />
+                                Peças de {{ visao.parceiro.faixaDePreco }}
+                            </li>
+                        }
+                        @if (visao.parceiro.tempoDeProducao) {
+                            <li>
+                                <app-icone nome="relogio" [tamanho]="17" />
+                                {{ visao.parceiro.tempoDeProducao }}
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="perfil__acoes">
+                        @if (visao.whatsapp) {
+                            <a
+                                class="botao botao--grupo"
+                                [href]="visao.whatsapp"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <app-icone nome="whatsapp" [tamanho]="19" />
+                                Falar no WhatsApp
+                                <span class="apenas-leitor">(abre em nova aba)</span>
+                            </a>
+                        }
+                        @if (visao.instagramUrl) {
+                            <a
+                                class="botao botao--linha"
+                                [href]="visao.instagramUrl"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <app-icone nome="instagram" [tamanho]="18" />
+                                Instagram
+                                <span class="apenas-leitor">(abre em nova aba)</span>
+                            </a>
+                        }
+                        @if (visao.emailUrl) {
+                            <a class="botao botao--linha" [href]="visao.emailUrl">
+                                <app-icone nome="email" [tamanho]="18" />
+                                E-mail
+                            </a>
+                        }
+                    </div>
+                </div>
+
+                <figure class="perfil__retrato">
+                    <app-foto
+                        [src]="visao.parceiro.retrato"
+                        [alt]="'Retrato de ' + visao.parceiro.nome"
+                        proporcao="retrato"
+                        carregar="eager"
+                        reserva="/imagens/marcadores/modelo-retrato.svg"
+                    />
+                    <figcaption class="perfil__legenda">
+                        <span
+                            class="ponto"
+                            [class.ponto--confeiteiros]="visao.parceiro.grupo === 'confeiteiros'"
+                            [class.ponto--artesaos]="visao.parceiro.grupo === 'artesaos'"
+                            aria-hidden="true"
+                        ></span>
+                        {{ visao.grupo.nome }} · Barueri
+                    </figcaption>
+                </figure>
+            </header>
+        </div>
+
+        <div class="container corpo">
+            <section class="bloco" aria-labelledby="titulo-sobre">
+                <p class="olho">Quem faz</p>
+                <h2 id="titulo-sobre">Sobre o trabalho</h2>
+                <div class="prosa">
+                    @for (paragrafo of visao.parceiro.apresentacao; track $index) {
+                        <p>{{ paragrafo }}</p>
+                    }
+                </div>
+            </section>
+
+            <section class="bloco" aria-labelledby="titulo-obras">
+                <div class="bloco__cabeca">
+                    <div>
+                        <p class="olho">Portfólio</p>
+                        <h2 id="titulo-obras">Peças e encomendas</h2>
+                    </div>
+                    @if (visao.whatsapp) {
+                        <a
+                            class="link-seta"
+                            [href]="visao.whatsapp"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Tirar dúvidas no WhatsApp
+                            <app-icone nome="whatsapp" [tamanho]="17" />
+                            <span class="apenas-leitor">(abre em nova aba)</span>
+                        </a>
+                    }
+                </div>
+
+                <ul class="obras">
+                    @for (obra of visao.parceiro.obras; track obra.imagem) {
+                        <li>
+                            <figure class="obra">
+                                <app-foto
+                                    [src]="obra.imagem"
+                                    [alt]="obra.titulo"
+                                    proporcao="retrato"
+                                />
+                                <figcaption class="obra__texto">
+                                    <div class="obra__titulo">
+                                        <h3>{{ obra.titulo }}</h3>
+                                        @if (obra.preco) {
+                                            <span class="chip">{{ obra.preco }}</span>
+                                        }
+                                    </div>
+                                    <p>{{ obra.descricao }}</p>
+                                </figcaption>
+                            </figure>
+                        </li>
+                    }
+                </ul>
+            </section>
+
+            <div class="detalhes">
+                <section class="tecnica" aria-labelledby="titulo-tecnica">
+                    <p class="olho">Mãos e matéria-prima</p>
+                    <h2 id="titulo-tecnica">Materiais e técnicas</h2>
+
+                    @if (visao.parceiro.materiais.length > 0) {
+                        <div class="tecnica__grupo">
+                            <h3>Materiais</h3>
+                            <ul class="lista-chips">
+                                @for (material of visao.parceiro.materiais; track material) {
+                                    <li class="chip">{{ material }}</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    @if (visao.parceiro.tecnicas.length > 0) {
+                        <div class="tecnica__grupo">
+                            <h3>Técnicas</h3>
+                            <ul class="lista-chips">
+                                @for (tecnica of visao.parceiro.tecnicas; track tecnica) {
+                                    <li class="chip chip--grupo">{{ tecnica }}</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                </section>
+
+                <aside class="encomenda" aria-labelledby="titulo-encomenda">
+                    <p class="olho olho--grupo">Preços e contato</p>
+                    <h2 id="titulo-encomenda">Como encomendar</h2>
+
+                    @if (visao.parceiro.encomenda) {
+                        <p class="encomenda__texto">{{ visao.parceiro.encomenda }}</p>
+                    }
+
+                    <dl class="encomenda__dados">
+                        @if (visao.parceiro.faixaDePreco) {
+                            <div>
+                                <dt>Faixa de preço</dt>
+                                <dd>{{ visao.parceiro.faixaDePreco }}</dd>
+                            </div>
+                        }
+                        @if (visao.parceiro.tempoDeProducao) {
+                            <div>
+                                <dt>Prazo de produção</dt>
+                                <dd>{{ visao.parceiro.tempoDeProducao }}</dd>
+                            </div>
+                        }
+                        <div>
+                            <dt>Atendimento</dt>
+                            <dd>Direto com {{ visao.parceiro.nome }}</dd>
+                        </div>
+                    </dl>
+
+                    @if (visao.whatsapp) {
+                        <a
+                            class="botao botao--grupo"
+                            [href]="visao.whatsapp"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <app-icone nome="whatsapp" [tamanho]="19" />
+                            Chamar no WhatsApp
+                            <span class="apenas-leitor">(abre em nova aba)</span>
+                        </a>
+                    }
+
+                    <p class="encomenda__nota">
+                        A vitrine não processa pedidos nem pagamentos. Combine tudo diretamente com
+                        o parceiro.
+                    </p>
+                </aside>
+            </div>
+        </div>
+
+        <section class="continuar" aria-labelledby="titulo-continuar">
+            <div class="container">
+                <div class="titulo-secao">
+                    <div class="titulo-secao__texto">
+                        <p class="olho">Continue explorando</p>
+                        <h2 id="titulo-continuar">
+                            @if (visao.relacionados.length > 0) {
+                                Outros {{ visao.grupo.nomeCurto.toLowerCase() }}
+                            } @else {
+                                Conheça o outro lado da vitrine
+                            }
+                        </h2>
+                    </div>
+                </div>
+
+                @if (visao.relacionados.length > 0) {
+                    <div class="grade-relacionados">
+                        @for (relacionado of visao.relacionados; track relacionado.slug) {
+                            <app-cartao-parceiro [parceiro]="relacionado" />
+                        }
+                    </div>
+                } @else {
+                    <div class="convite">
+                        <div>
+                            <h3>{{ visao.outroGrupo.nome }} de Barueri</h3>
+                            <p>{{ visao.outroGrupo.descricao }}</p>
+                        </div>
+                        <a class="botao botao--linha" [routerLink]="visao.outroGrupo.rota">
+                            Ver {{ visao.outroGrupo.nomeCurto.toLowerCase() }}
+                            <app-icone nome="seta" [tamanho]="18" />
+                        </a>
+                    </div>
+                }
+            </div>
+        </section>
+    </article>
+} @else {
+    <app-nao-encontrado />
+}

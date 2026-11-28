@@ -1,0 +1,84 @@
+<article>
+    <header class="cabeca">
+        <div class="container">
+            <nav class="trilha" aria-label="Trilha de navegação">
+                <ol>
+                    <li><a routerLink="/">Início</a></li>
+                    <li aria-hidden="true">/</li>
+                    <li>
+                        <span aria-current="page">{{ info().nomeCurto }}</span>
+                    </li>
+                </ol>
+            </nav>
+
+            <div class="cabeca__grade">
+                <div class="cabeca__titulo">
+                    <p class="olho olho--grupo">{{ info().titulo }}</p>
+                    <h1>{{ info().nome }} <em>de Barueri</em></h1>
+                </div>
+
+                <div class="cabeca__apoio">
+                    <p class="cabeca__descricao">{{ info().descricao }}</p>
+                    <ul class="cabeca__chips">
+                        @for (exemplo of info().exemplos; track exemplo) {
+                            <li class="chip chip--grupo">{{ exemplo }}</li>
+                        }
+                    </ul>
+                    <p class="cabeca__contagem">
+                        <app-icone nome="pin" [tamanho]="16" />
+                        {{ contagem() }} · Barueri - SP
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="secao secao--apertada" [attr.aria-label]="'Parceiros do grupo ' + info().nome">
+        <div class="container">
+            @if (lista().length > 0) {
+                <div class="grade">
+                    @for (parceiro of lista(); track parceiro.slug) {
+                        <app-cartao-parceiro [parceiro]="parceiro" />
+                    }
+                </div>
+            } @else {
+                <div class="vazio">
+                    <div class="vazio__icone" aria-hidden="true">
+                        <app-icone
+                            [nome]="grupo() === 'artesaos' ? 'agulha' : 'etiqueta'"
+                            [tamanho]="34"
+                        />
+                    </div>
+                    <h2>Ainda não há parceiros publicados neste grupo</h2>
+                    <p>
+                        Esta categoria está sendo construída junto com novos participantes. Os
+                        perfis aparecem aqui assim que as informações e as fotos forem conferidas
+                        com cada pessoa.
+                    </p>
+                    <a class="botao botao--grupo" [routerLink]="outroGrupo().rota">
+                        Ver {{ outroGrupo().nomeCurto.toLowerCase() }}
+                        <app-icone nome="seta" [tamanho]="18" />
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="secao--apertada">
+        <div class="container">
+            <aside class="troca" aria-labelledby="titulo-troca">
+                <div>
+                    <p class="olho">Continue explorando</p>
+                    <h2 id="titulo-troca">
+                        Conheça também os {{ outroGrupo().nomeCurto.toLowerCase() }}
+                    </h2>
+                    <p>{{ outroGrupo().descricao }}</p>
+                </div>
+                <a class="botao botao--linha" [routerLink]="outroGrupo().rota">
+                    Ver {{ outroGrupo().nomeCurto.toLowerCase() }}
+                    <app-icone nome="seta" [tamanho]="18" />
+                </a>
+            </aside>
+        </div>
+    </section>
+</article>

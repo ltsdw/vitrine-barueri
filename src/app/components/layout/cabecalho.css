@@ -1,0 +1,211 @@
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--linha);
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter: blur(14px) saturate(120%);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+}
+
+.cabecalho__linha {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 4.75rem;
+}
+
+/* Marca */
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.marca__texto {
+    display: grid;
+    gap: 0.1rem;
+}
+
+.marca__nome {
+    font-family: var(--fonte-titulo);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+}
+
+.marca__nome em {
+    font-style: italic;
+    font-weight: 500;
+}
+
+.marca__descricao {
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+/* Navegação */
+.nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav__lista {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.nav__lista a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-size: var(--txt-s);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+        color var(--transicao),
+        background-color var(--transicao);
+}
+
+.nav__lista a:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+}
+
+.nav__lista a.ativo {
+    color: var(--ink);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--linha);
+}
+
+.ponto {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    flex: none;
+}
+
+.ponto--artesaos {
+    background: var(--terracota);
+}
+
+.ponto--confeiteiros {
+    background: var(--vinho);
+}
+
+.nav__nota {
+    display: none;
+}
+
+/* Botão do menu móvel */
+.menu-botao {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--linha-forte);
+    border-radius: 999px;
+    background: transparent;
+    font-size: var(--txt-s);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Layout móvel */
+@media (max-width: 899px) {
+    .cabecalho__linha {
+        min-height: 4.25rem;
+    }
+
+    .menu-botao {
+        display: inline-flex;
+    }
+
+    .nav {
+        position: absolute;
+        top: 100%;
+        left: calc(var(--gutter) * -1);
+        right: calc(var(--gutter) * -1);
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding: 1rem var(--gutter) 1.5rem;
+        border-bottom: 1px solid var(--linha);
+        background: var(--surface);
+        box-shadow: var(--sombra-forte);
+    }
+
+    .nav--aberto {
+        display: flex;
+        animation: abrir-menu 180ms ease-out;
+    }
+
+    .nav__lista {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.15rem;
+    }
+
+    .nav__lista a {
+        padding: 0.9rem 0.75rem;
+        border-radius: 12px;
+        font-size: var(--txt-m);
+    }
+
+    .nav__lista a.ativo {
+        box-shadow: none;
+        background: var(--paper);
+    }
+
+    .nav__nota {
+        display: block;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--linha);
+        color: var(--ink-3);
+        font-size: var(--txt-xs);
+    }
+}
+
+@keyframes abrir-menu {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 420px) {
+    .marca__descricao {
+        display: none;
+    }
+
+    .menu-botao__texto {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .menu-botao {
+        padding: 0.6rem;
+        border-radius: 50%;
+    }
+}

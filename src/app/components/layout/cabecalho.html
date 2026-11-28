@@ -1,0 +1,65 @@
+<header class="cabecalho">
+    <div class="container cabecalho__linha">
+        <a class="marca" routerLink="/">
+            <app-marca />
+            <span class="marca__texto">
+                <span class="marca__nome">Vitrine <em>Barueri</em></span>
+                <span class="marca__descricao">Artesanato &amp; confeitaria</span>
+            </span>
+        </a>
+
+        <button
+            #botaoMenu
+            class="menu-botao"
+            type="button"
+            [attr.aria-expanded]="menuAberto()"
+            aria-controls="menu-principal"
+            (click)="alternarMenu()"
+        >
+            <span class="menu-botao__texto">{{ menuAberto() ? 'Fechar' : 'Menu' }}</span>
+            <app-icone [nome]="menuAberto() ? 'fechar' : 'menu'" [tamanho]="22" />
+        </button>
+
+        <nav
+            id="menu-principal"
+            class="nav"
+            [class.nav--aberto]="menuAberto()"
+            aria-label="Navegação principal"
+        >
+            <ul class="nav__lista">
+                <li>
+                    <a
+                        routerLink="/"
+                        routerLinkActive="ativo"
+                        [routerLinkActiveOptions]="{ exact: true }"
+                        (click)="fecharMenu()"
+                    >
+                        Início
+                    </a>
+                </li>
+                <li>
+                    <a
+                        routerLink="/parceiros/artesaos"
+                        routerLinkActive="ativo"
+                        (click)="fecharMenu()"
+                    >
+                        <span class="ponto ponto--artesaos" aria-hidden="true"></span>
+                        Artesãos
+                    </a>
+                </li>
+                <li>
+                    <a
+                        routerLink="/parceiros/confeiteiros"
+                        routerLinkActive="ativo"
+                        (click)="fecharMenu()"
+                    >
+                        <span class="ponto ponto--confeiteiros" aria-hidden="true"></span>
+                        Confeiteiros
+                    </a>
+                </li>
+            </ul>
+
+            <p class="nav__nota">Feito à mão em Barueri - SP</p>
+        </nav>
+    </div>
+</header>

@@ -1,0 +1,25 @@
+<a class="cartao" [routerLink]="['/', parceiro().slug]">
+    <div class="cartao__obras" [style.--colunas]="previas().length || 1" aria-hidden="true">
+        @for (obra of previas(); track obra.imagem) {
+            <app-foto [src]="obra.imagem" alt="" proporcao="quadrada" />
+        } @empty {
+            <app-foto src="/imagens/marcadores/modelo-obra.svg" alt="" proporcao="quadrada" />
+        }
+    </div>
+
+    <div class="cartao__corpo">
+        <p class="cartao__oficio">{{ parceiro().oficio }}</p>
+
+        <h2 class="cartao__nome">
+            {{ parceiro().nome }}
+            <span class="cartao__seta"><app-icone nome="seta" [tamanho]="22" /></span>
+        </h2>
+
+        <p class="cartao__resumo">{{ parceiro().resumo }}</p>
+
+        <p class="cartao__local">
+            <app-icone nome="pin" [tamanho]="15" />
+            {{ parceiro().cidade }}
+        </p>
+    </div>
+</a>

@@ -1,0 +1,39 @@
+<footer class="rodape">
+    <div class="container">
+        <div class="rodape__topo">
+            <div class="rodape__identidade">
+                <a class="marca" routerLink="/" aria-label="Vitrine Barueri - página inicial">
+                    <app-marca />
+                    <span>Vitrine <em>Barueri</em></span>
+                </a>
+                <p>
+                    Vitrine Digital de Produções Artesanais e Criativas de Barueri. Um espaço para
+                    conhecer quem faz, como faz e como encomendar.
+                </p>
+            </div>
+
+            <nav class="rodape__coluna" aria-label="Navegação do rodapé">
+                <h2 class="rodape__titulo">Navegar</h2>
+                <ul>
+                    <li><a routerLink="/">Início</a></li>
+                    <li><a routerLink="/parceiros/artesaos">Artesãos e artesãs</a></li>
+                    <li><a routerLink="/parceiros/confeiteiros">Confeiteiros e confeiteiras</a></li>
+                </ul>
+            </nav>
+
+            <div class="rodape__coluna">
+                <h2 class="rodape__titulo">Sobre o projeto</h2>
+                <p>
+                    A vitrine integra um projeto de extensão universitária voltado à valorização de
+                    produções artesanais e criativas de Barueri, alinhado ao ODS 8 (meta 8.3). Não
+                    há vendas nem pagamentos pelo site: o contato é direto com cada participante.
+                </p>
+            </div>
+        </div>
+
+        <div class="rodape__base">
+            <p>© {{ ano }} Vitrine Barueri · Barueri, SP</p>
+            <p>Nome, imagens e contatos publicados com autorização dos participantes.</p>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,15 @@
+{
+    "languageserver": {
+        "angular": {
+            "command": "${workspaceFolder}/node_modules/.bin/ngserver",
+            "args": [
+                "--stdio",
+                "--tsProbeLocations",
+                "${workspaceFolder}/node_modules/typescript/lib",
+                "--ngProbeLocations",
+                "${workspaceFolder}/node_modules/@angular/language-server/bin"
+            ],
+            "filetypes": ["ts", "typescript", "html"]
+        }
+    }
+}
