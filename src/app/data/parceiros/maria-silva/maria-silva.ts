@@ -18,7 +18,7 @@ export const mariaSilva: Parceiro = {
         'O trabalho passa pela máquina de costura e pelo acabamento manual, com atenção aos detalhes: fitas, rendas e desenhos escolhidos a cada encomenda. Uma peça leva de 3 a 4 dias para ficar pronta.',
         'Para Maria, o artesanato é uma fonte de renda extra e de aprendizado contínuo. Ela faz cursos de artesanato no CRAS de Barueri. A divulgação ainda acontece pelo WhatsApp e por indicação de conhecidos, e a vitrine é uma forma de mostrar o trabalho para mais gente.',
     ],
-    retrato: '/imagens/marcadores/modelo-retrato.svg',
+    retrato: '/imagens/parceiros/maria-silva/retrato.jpg',
     obras: [
         {
             titulo: 'Enxoval de bebê personalizado',
@@ -43,6 +43,24 @@ export const mariaSilva: Parceiro = {
             descricao:
                 'Pano de prato com bordado e aplicação de uma ilustração infantil, pensado para ser um presente cheio de significado.',
             imagem: '/imagens/parceiros/maria-silva/obra-4.jpg',
+        },
+        {
+            titulo: 'Toalha de banho personalizada',
+            descricao:
+                'Toalha de banho vermelha com estrela em aplicação de tecido e o nome bordado em branco, entre faixas de fita metalizada. Uma peça feita para presentear com o nome de quem vai receber.',
+            imagem: '/imagens/parceiros/maria-silva/obra-5.jpg',
+        },
+        {
+            titulo: 'Kit de toalhas para casal',
+            descricao:
+                'Conjunto de três toalhas personalizadas com corações bordados em dourado, a palavra "Love" e os nomes do casal. Pensado para presentear em casamento, noivado ou datas especiais.',
+            imagem: '/imagens/parceiros/maria-silva/obra-6.jpg',
+        },
+        {
+            titulo: 'Toalha com ilustração de professora',
+            descricao:
+                'Toalha rosa com ilustração bordada de professora de pilates, acompanhada de flores e do nome da pessoa, finalizada com barra de renda. Uma peça descontraída para quem quer se manter em forma.',
+            imagem: '/imagens/parceiros/maria-silva/obra-7.jpg',
         },
     ],
     faixaDePreco: 'R$ 20 a R$ 80',
